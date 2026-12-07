@@ -75,4 +75,31 @@ public class Course {
         temp[temp.length - 1] = new StudentRecord(name, scores);
         enrolledStudents = temp;
     }
+
+    public boolean isRanked() {
+        boolean first = true;
+        StudentRecord prev = enrolledStudents[0];
+        for (StudentRecord s : enrolledStudents) {
+            if (first) {
+                first = false;
+                continue;
+            }
+            if (s.compareTo(prev) > 0) {
+                return false;
+            }
+            prev = s;
+        }
+        return true;
+    }
+
+    public int rankOf(StudentRecord student) {
+        int rank = 1;
+        for (StudentRecord s : enrolledStudents) {
+            if (student.compareTo(s) >= 0) {
+                return rank;
+            }
+            rank++;
+        }
+        return rank;
+    }
 }
