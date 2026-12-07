@@ -25,7 +25,7 @@ public class RPSGame {
     }
 
     public static int readRounds(Scanner input) {
-        System.out.print("How many rounds?");
+        System.out.print("How many rounds? ");
         String userAnswer = input.nextLine();
         return Integer.parseInt(userAnswer);
     }
